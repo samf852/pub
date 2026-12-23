@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+  title: Kyushu · Dec 2026
+  description: 七日九州行程（12/24–12/30）— 航班、自駕、九重／湯布院溫泉、非洲 Safari、LaLaport／KidZania、teamLab 與博多。
+  -->
+  <title>Kyushu · Dec 2026 🚗</title>
+  <meta name="description" content="七日九州行程（12/24–12/30）— 航班、自駕、九重／湯布院溫泉、非洲 Safari、LaLaport／KidZania、teamLab 與博多。">
+  <style>
+    :root {
+      --bg: #fff7fb; --ink: #2a1f2d; --muted: #6d5a66; --card: #ffffff; --line: #f0d4e4;
+      --pink: #ff6b9d; --pink-deep: #e84a7f; --shadow: 0 10px 30px rgba(232, 74, 127, 0.12);
+      --radius: 20px;
+      --font: "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--font); color: var(--ink);
+      background:
+        radial-gradient(900px 500px at 0% 0%, rgba(255,107,157,0.22), transparent 55%),
+        radial-gradient(800px 480px at 100% 10%, rgba(94,184,255,0.2), transparent 50%),
+        radial-gradient(700px 400px at 50% 100%, rgba(183,148,246,0.18), transparent 55%),
+        var(--bg);
+      min-height: 100vh; line-height: 1.6; font-size: 1.05rem;
+    }
+    a { color: var(--pink-deep); text-decoration: none; font-weight: 650; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 56px; }
+    .home { display: inline-block; margin-bottom: 12px; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    #gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+    .gate-card {
+      width: min(420px, 100%); background: var(--card); border: 2px solid var(--line);
+      border-radius: 24px; padding: 28px 24px 24px; box-shadow: var(--shadow); text-align: center;
+    }
+    .gate-card .emoji { font-size: 2.6rem; margin-bottom: 8px; }
+    .gate-card h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    .gate-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; }
+    .gate-card input[type="password"] {
+      width: 100%; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line);
+      font-size: 1.05rem; font-family: inherit; margin-bottom: 12px; outline: none; background: #fffafc;
+    }
+    .gate-card input:focus { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255,107,157,0.18); }
+    .gate-card button {
+      width: 100%; border: none; border-radius: 999px; padding: 14px 18px; font-size: 1.05rem;
+      font-weight: 700; font-family: inherit; color: #fff;
+      background: linear-gradient(135deg, var(--pink), #b794f6); cursor: pointer;
+      box-shadow: 0 8px 20px rgba(232, 74, 127, 0.28);
+    }
+    .gate-error { display: none; margin-top: 12px; color: #c62828; font-size: 0.9rem; font-weight: 600; }
+    .gate-error.show { display: block; }
+    #app { display: none; }
+    #app.unlocked { display: block; }
+    .banner {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #ff8fb8 0%, #ffb347 45%, #7ec8ff 100%);
+      border-radius: calc(var(--radius) + 6px); padding: 28px 22px 52px; box-shadow: var(--shadow);
+      margin-bottom: 18px; border: 2px solid rgba(255,255,255,0.55);
+    }
+    .banner::after {
+      content: "♨️ 🚗 ⛷️ 🦁 🍣 🛍️ 🏨 ✨"; position: absolute; right: 10px; bottom: 10px;
+      font-size: 1.2rem; opacity: 0.55; letter-spacing: 0.2em; pointer-events: none;
+    }
+    .banner .eyebrow { margin: 0 0 6px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+    .banner h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 5vw, 2.35rem); letter-spacing: -0.02em; line-height: 1.15; }
+    .banner .lede { margin: 0; max-width: 36rem; font-size: 1.02rem; opacity: 0.92; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.9); font-size: 0.88rem; font-weight: 650;
+    }
+    .grid { display: grid; gap: 12px; margin-bottom: 16px; }
+    @media (min-width: 640px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+    .card { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 18px 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .card h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .meta { margin: 0 0 4px; font-size: 1rem; }
+    .addr { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .links { display: inline-block; margin-top: 6px; font-size: 0.92rem; }
+    .contact { margin-top: 6px; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+    .contact .hours, .contact .phone, .contact .src { display: block; }
+    .day { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .day-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px;
+      padding: 14px 16px; background: linear-gradient(90deg, rgba(255,107,157,0.16), rgba(94,184,255,0.12));
+      border-bottom: 2px solid var(--line);
+    }
+    .day-head h2 { margin: 0; font-size: 1.25rem; }
+    .day-head .date { color: var(--muted); font-size: 0.98rem; font-weight: 600; }
+    .timeline { list-style: none; margin: 0; padding: 4px 0; }
+    .timeline li { display: grid; grid-template-columns: 72px 1fr; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    .timeline li:last-child { border-bottom: none; }
+    .time { font-variant-numeric: tabular-nums; color: var(--pink-deep); font-weight: 800; font-size: 1rem; padding-top: 2px; }
+    .time small { display: block; color: var(--muted); font-weight: 650; font-size: 0.72rem; }
+    .item-title { margin: 0 0 4px; font-weight: 750; font-size: 1.05rem; }
+    .item-note { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .badge {
+      display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      vertical-align: middle; background: rgba(62,207,142,0.18); color: #1b8a55; border: 1px solid rgba(62,207,142,0.4);
+    }
+    .badge.opt { background: rgba(94,184,255,0.18); color: #1d6fa5; border-color: rgba(94,184,255,0.45); }
+    .places { display: grid; gap: 10px; }
+    @media (min-width: 560px) { .places { grid-template-columns: 1fr 1fr; } }
+    .place { background: linear-gradient(180deg, #fffafc, #fff); border: 1.5px dashed var(--line); border-radius: 14px; padding: 12px 14px; }
+    .place h3 { margin: 0 0 4px; font-size: 1rem; }
+    .place p { margin: 0 0 6px; color: var(--muted); font-size: 0.9rem; }
+    .park { margin: 0; padding: 14px 16px 16px; background: #fffafc; border-top: 2px dashed var(--line); }
+    .park h3 { margin: 0 0 8px; font-size: 1rem; }
+    .park p { margin: 0 0 6px; color: var(--muted); font-size: 0.92rem; }
+    .park strong { color: var(--ink); }
+    .untimed { padding: 14px 16px 16px; border-top: 2px dashed var(--line); }
+    .untimed h3 { margin: 0 0 8px; font-size: 1rem; }
+    .foot { margin-top: 22px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .note-warn { color: #b54708; font-weight: 650; }
+    .stay { margin-bottom: 14px; }
+    .stay:last-child { margin-bottom: 0; }
+    @media (max-width: 420px) {
+      body { font-size: 1rem; }
+      .timeline li { grid-template-columns: 58px 1fr; padding: 12px; }
+      .banner { padding-bottom: 56px; }
+      .banner::after { letter-spacing: 0.08em; font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="gate" role="dialog" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="emoji" aria-hidden="true">🔐🚗♨️</div>
+      <h1 id="gate-title">九州行程小金庫</h1>
+      <p>輸入密碼先睇七日行程～（輕量保護，唔係真・保安）</p>
+      <form id="gate-form" autocomplete="off">
+        <input id="pw" type="password" placeholder="請輸入密碼" inputmode="text" autocomplete="current-password" autocapitalize="off" spellcheck="false" autofocus aria-label="密碼">
+        <button type="submit">開啟行程 ✨</button>
+      </form>
+      <p class="gate-error" id="gate-error">密碼唔啱呀，再試一次～</p>
+    </div>
+  </div>
+
+  <div id="app" class="wrap">
+    <a class="home" href="../../">← pub</a>
+    <header class="banner">
+      <p class="eyebrow">Kyushu trip · Dec 2026</p>
+      <h1>🇯🇵 九州七日自駕</h1>
+      <p class="lede">12/24（四）→ 12/30（三）· 時間以日本時間為準（香港慢 1 小時）· 各地有官網／地圖／營業時間／電話／泊車（Plan only）</p>
+      <div class="chips">
+        <span class="chip">✈️ HB2386 去程</span>
+        <span class="chip">✈️ HB2387 回程</span>
+        <span class="chip">🚗 Budget 自駕</span>
+        <span class="chip">♨️ 九重／湯布院</span>
+        <span class="chip">🏠 博多 Airbnb</span>
+      </div>
+    </header>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>✈️ 航班</h2>
+        <p class="meta"><strong>去程 HB2386</strong> · Day 1 · 香港時間 10:35 起飛 · 日本時間 14:55 到達</p>
+        <p class="meta"><strong>回程 HB2387</strong> · Day 7 · 日本時間 13:00 起飛 · 香港時間 16:10 到達</p>
+        <p class="addr">福岡機場國際線 · <span class="links"><a href="https://www.fukuoka-airport.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF%E5%9C%8B%E9%9A%9B%E7%B7%9A%E6%97%85%E5%AE%A2%E5%A4%A7%E6%A8%93" target="_blank" rel="noopener">地圖</a></span></p>
+        <div class="contact"><span class="hours">🕒 國際線客運大樓：1F 5:00–22:40；2–4F 至 21:40（公開資料）</span><br><span class="phone">📞 國際線案内所 092-621-6059（公開資料）</span></div>
+      </section>
+      <section class="card">
+        <h2>🚗 租車</h2>
+        <p class="meta"><strong>バジェット・レンタカー</strong> · 福岡空港国際線ターミナル店 <span class="badge">已預約</span></p>
+        <p class="addr">取車：2026年12月24日 15:00 · 國際線ビル 1F レンタカーカウンター（送迎受付）</p>
+        <p class="addr">還車：店舗還車後送回機場 · 12/30 建議 10:00 前離開 Airbnb，入油還車</p>
+        <span class="links"><a href="https://www.budgetrentacar.co.jp/shop/fukuoka/0139/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%90%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E5%BA%97" target="_blank" rel="noopener">地圖</a></span>
+        <div class="contact"><span class="hours">🕒 店舗 08:00–20:00（公開資料）</span><br><span class="phone">📞 092-710-5922（櫃台不在時）</span><br><span class="src">冬季山路必須配雪胎，請確認已加配。</span></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>🏨 住宿</h2>
+      <div class="stay">
+        <p class="meta"><strong>エンジェル君の九重悠々亭</strong> · Day 1 · 筋湯温泉 <span class="badge">已訂</span></p>
+        <p class="addr">〒879-4912 大分県玖珠郡九重町湯坪662（筋湯温泉）</p>
+        <p class="addr">半露天風呂付和洋室 · 一泊二食（1F 餐廳）· Check-in 18:00（18:00 後到達需致電）· Check-out 25/12 ～10:00</p>
+        <p class="addr">已電話確認預計 18:30 到達／19:00 即時晚餐 · 免費泊車，80 個車位免預約</p>
+        <span class="links"><a href="https://sujiyu.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%A8%E3%83%B3%E3%82%B8%E3%82%A7%E3%83%AB%E5%90%9B%E3%81%AE%E4%B9%9D%E9%87%8D%E6%82%A0%E3%80%85%E4%BA%AD%20%E5%A4%A7%E5%88%86%E7%9C%8C%E7%8E%96%E7%8F%A0%E9%83%A1%E4%B9%9D%E9%87%8D%E7%94%BA%E6%B9%AF%E5%9D%AA662" target="_blank" rel="noopener">地圖</a></span>
+        <div class="contact"><span class="hours">🕒 行程表 Check-in 18:00；官網標準 Check-in 15:00／Check-out 10:00（公開資料，以行程表為準）</span><br><span class="phone">📞 0973-79-2231</span></div>
+      </div>
+      <div class="stay">
+        <p class="meta"><strong>ゆふいん山水館</strong> · Day 2 · 湯布院 <span class="badge">已訂</span></p>
+        <p class="addr">〒879-5196 大分県由布市湯布院町川南108-1</p>
+        <p class="addr">和室禁煙＜最上階＆由布岳側＞ · 一泊二食自助餐 · Check-in 15:00、Check-out ～10:00</p>
+        <p class="addr">晚餐 18:00–21:00（20:45 停止供餐）· 早餐 07:00–09:00（08:20 最後入場）</p>
+        <span class="links"><a href="https://www.sansuikan.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%86%E3%81%B5%E3%81%84%E3%82%93%E5%B1%B1%E6%B0%B4%E9%A4%A8%20%E7%94%B1%E5%B8%83%E5%B8%82%E6%B9%AF%E5%B8%83%E9%99%A2%E7%94%BA%E5%B7%9D%E5%8D%97108-1" target="_blank" rel="noopener">地圖</a></span>
+        <div class="contact"><span class="hours">🕒 Check-in 15:00、Check-out ～10:00（行程表；官網標準相同）</span><br><span class="phone">📞 0977-84-2101</span></div>
+      </div>
+      <div class="stay">
+        <p class="meta"><strong>Airbnb：金泰商事 ファミリーアパートメント 1（博多）</strong> · Day 3–6 <span class="badge">已訂</span></p>
+        <p class="addr">行程表只寫博多，未列詳細地址。Day 6 泊車備註提到住吉區步行可達運河城。</p>
+        <span class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E9%87%91%E6%B3%B0%E5%95%86%E4%BA%8B%20%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%82%A2%E3%83%91%E3%83%BC%E3%83%88%E3%83%A1%E3%83%B3%E3%83%88%201%20%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">地圖</a></span>
+      </div>
+    </section>
+
+    <article class="day">
+      <div class="day-head"><h2>📅 Day 1 · 香港／福岡</h2><span class="date">24/12（四）</span></div>
+      <ul class="timeline">
+        <li><div class="time">11:00<small>香港 10:00</small></div><div><p class="item-title">✈️ HB2386</p><p class="item-note">香港／福岡</p></div></li>
+        <li><div class="time">12:00<small>香港 11:00</small></div><div><p class="item-title">🛫 香港時間 10:35 起飛</p></div></li>
+        <li><div class="time">15:00<small>香港 14:00</small></div><div><p class="item-title">🛬 日本時間 14:55 到達</p><p class="item-note">福岡機場國際線</p><span class="links"><a href="https://www.fukuoka-airport.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF%E5%9C%8B%E9%9A%9B%E7%B7%9A%E6%97%85%E5%AE%A2%E5%A4%A7%E6%A8%93" target="_blank" rel="noopener">地圖</a></span></div></li>
+        <li><div class="time">17:00<small>香港 16:00</small></div><div><p class="item-title">🚗 取車</p><p class="item-note">Budget 福岡空港国際線ターミナル店 · 國際線ビル 1F 櫃台送迎 · 店舗不在國內線側</p><span class="links"><a href="https://www.budgetrentacar.co.jp/shop/fukuoka/0139/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%90%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E5%BA%97" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 店舗 08:00–20:00（公開資料）</span><br><span class="phone">📞 092-710-5922</span></div></div></li>
+        <li><div class="time">18:00<small>香港 17:00</small></div><div><p class="item-title">♨️ 直駛九重悠々亭</p><p class="item-note">預計 18:00–18:30 到 · Check-in 18:00（其後到達需致電）</p><span class="links"><a href="https://sujiyu.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%A8%E3%83%B3%E3%82%B8%E3%82%A7%E3%83%AB%E5%90%9B%E3%81%AE%E4%B9%9D%E9%87%8D%E6%82%A0%E3%80%85%E4%BA%AD%20%E5%A4%A7%E5%88%86%E7%9C%8C%E7%8E%96%E7%8F%A0%E9%83%A1%E4%B9%9D%E9%87%8D%E7%94%BA%E6%B9%AF%E5%9D%AA662" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 行程表 Check-in 18:00；官網標準 15:00（公開資料）</span><br><span class="phone">📞 0973-79-2231</span></div></div></li>
+        <li><div class="time">19:00<small>香港 18:00</small></div><div><p class="item-title">🍱 旅館晚餐（一泊二食）</p><p class="item-note">19:00–20:30 · 已電話確認 19:00 即時晚餐</p></div></li>
+      </ul>
+      <div class="park">
+        <h3>🅿️ 泊車 · 九重悠々亭</h3>
+        <p><strong>首選</strong> 旅館專用停車場 · 直達門口 · 約 80 個（免預約）· 免費（住客專用）</p>
+        <p><strong>導航電話</strong> 0973-79-2231（旅館現場）· <strong>MapCode</strong> 440 697 314*44</p>
+        <p><strong>備選</strong> 無需備選</p>
+        <p><strong>建議</strong> 電話直指本館可放心導航；冬季山路必配雪胎</p>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head"><h2>📅 Day 2 · 福岡／大分</h2><span class="date">25/12（五）</span></div>
+      <ul class="timeline">
+        <li><div class="time">08:00<small>香港 07:00</small></div><div><p class="item-title">🍳 旅館早餐 → 退房出發</p><p class="item-note">08:00 旅館早餐 → 09:45–10:00 退房出發</p></div></li>
+        <li><div class="time">10:00<small>香港 09:00</small></div><div><p class="item-title">🎿 10:15 前到九重雪場</p><p class="item-note">租裝備＋換衫 · 九重森林公園スキー場</p><span class="links"><a href="https://www.kujyuski.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E4%B9%9D%E9%87%8D%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9C%92%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4%20%E5%A4%A7%E5%88%86%E7%9C%8C%E7%8E%96%E7%8F%A0%E9%83%A1%E4%B9%9D%E9%87%8D%E7%94%BA%E6%B9%AF%E5%9D%AA612-1" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 行程表：平日 09:00–17:00。公開資料：平日 9:00–17:00（受付 8:45）；土日祝 8:30–17:30</span><br><span class="phone">📞 0973-79-2200</span></div></div></li>
+        <li><div class="time">11:00<small>香港 10:00</small></div><div><p class="item-title">🏂 Snowboard Class</p><p class="item-note">11:30–13:00</p></div></li>
+        <li><div class="time">12:00<small>香港 11:00</small></div><div><p class="item-title">⛷️ 九重森林公園滑雪場</p><p class="item-note">〒879-4912 大分県玖珠郡九重町湯坪612-1 · MapCode 440 636 706*61 · 免費大型停車場</p></div></li>
+        <li><div class="time">15:00<small>香港 14:00</small></div><div><p class="item-title">🏨 ゆふいん山水館 Check-in</p><p class="item-note">15:30–16:30 · 和室禁煙＜最上階＆由布岳側＞</p><span class="links"><a href="https://www.sansuikan.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%86%E3%81%B5%E3%81%84%E3%82%93%E5%B1%B1%E6%B0%B4%E9%A4%A8%20%E7%94%B1%E5%B8%83%E5%B8%82%E6%B9%AF%E5%B8%83%E9%99%A2%E7%94%BA%E5%B7%9D%E5%8D%97108-1" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 Check-in 15:00、Check-out ～10:00</span><br><span class="phone">📞 0977-84-2101</span></div></div></li>
+        <li><div class="time">18:00<small>香港 17:00</small></div><div><p class="item-title">🍱 旅館自助晚餐（一泊二食）</p><p class="item-note">18:00–20:30 · 館內晚餐時段 18:00–21:00（20:45 停止供餐）</p></div></li>
+      </ul>
+      <div class="untimed">
+        <h3>📝 附近／可選（行程表未排時間）</h3>
+        <p class="item-note"><strong>海地獄</strong> <span class="badge opt">可選</span> · 大分縣別府市鐵輪559-1 · MapCode 46 521 556*03</p>
+        <span class="links"><a href="https://www.umijigoku.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E5%9C%B0%E7%8D%84%20%E5%88%A5%E5%BA%9C%E5%B8%82%E9%89%84%E8%BC%AA559-1" target="_blank" rel="noopener">地圖</a></span>
+        <div class="contact"><span class="hours">🕒 8:00–17:00，年中無休（公開資料）</span><br><span class="phone">📞 0977-66-0121（行程表寫 0977660121）</span></div>
+        <p class="item-note" style="margin-top:10px"><strong>マルミヤストア湯布院店</strong> <span class="badge opt">可選</span> · 由布市湯布院町川上3090-8 · MapCode 269 358 580*11</p>
+        <span class="links"><a href="https://marumiya.marumiya-store.co.jp/shops/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%AB%E3%83%9F%E3%83%A4%E3%82%B9%E3%83%88%E3%82%A2%E6%B9%AF%E5%B8%83%E9%99%A2%E5%BA%97%20%E7%94%B1%E5%B8%83%E5%B8%82%E6%B9%AF%E5%B8%83%E9%99%A2%E7%94%BA%E5%B7%9D%E4%B8%8A3090-8" target="_blank" rel="noopener">地圖</a></span>
+        <div class="contact"><span class="hours">🕒 10:00–20:00（行程表；官網相同）</span><br><span class="phone">📞 0977-85-8182</span></div>
+        <p class="item-note" style="margin-top:10px"><strong>田舎庵</strong> <span class="badge opt">食肆可選</span> · 大分県由布市湯布院町川上1071-3</p>
+        <span class="links"><a href="https://inakaan-yufuin.com/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E7%94%B0%E8%88%8D%E5%BA%B5%20%E7%94%B1%E5%B8%83%E5%B8%82%E6%B9%AF%E5%B8%83%E9%99%A2%E7%94%BA%E5%B7%9D%E4%B8%8A1071-3" target="_blank" rel="noopener">地圖</a></span>
+        <div class="contact"><span class="hours">🕒 11:00–16:00（L.O. 15:30），品切次第閉店；定休不定（公開資料）。Tabelog 另寫平日較短、週四休，出發前再核對</span><br><span class="phone">📞 0977-84-3266</span></div>
+        <p class="item-note" style="margin-top:10px"><strong>元祖豊後肉汁うどん</strong> <span class="badge opt">食肆可選</span> · 大分県由布市湯布院町川上1098-1</p>
+        <span class="links"><a href="https://www.lohast.jp/nikujiru/index.html" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E5%85%83%E7%A5%96%E8%B1%8A%E5%BE%8C%E8%82%89%E6%B1%81%E3%81%86%E3%81%A9%E3%82%93%20%E7%94%B1%E5%B8%83%E5%B8%82%E6%B9%AF%E5%B8%83%E9%99%A2%E7%94%BA%E5%B7%9D%E4%B8%8A1098-1" target="_blank" rel="noopener">地圖</a></span>
+        <div class="contact"><span class="hours">🕒 湯之坪商店會：10:00–18:00，年中無休（公開資料）</span><br><span class="phone">📞 0977-85-7248</span></div>
+      </div>
+      <div class="park">
+        <h3>🅿️ 泊車 · 滑雪場</h3>
+        <p><strong>首選</strong> 雪場官方大型停車場 · 直達雪場入口 · 約 1,500 個 · 免費</p>
+        <p><strong>導航電話</strong> 0973-79-2200 · <strong>MapCode</strong> 440 636 706*61</p>
+        <p><strong>建議</strong> 電話直指雪場入口；免費兼位多，建議 10:15 前到</p>
+        <h3 style="margin-top:12px">🅿️ 泊車 · ゆふいん山水館</h3>
+        <p><strong>首選</strong> 旅館專用停車場 · 直達門口 · 約 60 個（先到先得）· 免費（住客專用）</p>
+        <p><strong>導航電話</strong> 0977-84-2101 · <strong>MapCode</strong> 269 328 663*75</p>
+        <p><strong>備選</strong> 周邊由布院站 Coin Parking（24h 約 ¥600）</p>
+        <p><strong>建議</strong> 電話直指本館；15:30–16:30 Check-in 直泊免費位</p>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head"><h2>📅 Day 3 · 大分／福岡</h2><span class="date">26/12（六）</span></div>
+      <ul class="timeline">
+        <li><div class="time">08:00<small>香港 07:00</small></div><div><p class="item-title">🍳 旅館自助早餐 → 退房</p><p class="item-note">07:30–08:45 旅館自助早餐 → 10:00 前退房 · 早餐時段 07:00–09:00（08:20 最後入場）</p></div></li>
+        <li><div class="time">18:00<small>香港 17:00</small></div><div><p class="item-title">🏠 抵達博多 Airbnb Check-in</p><p class="item-note">金泰商事 ファミリーアパートメント 1（博多）</p></div></li>
+        <li><div class="time">19:00<small>香港 18:00</small></div><div><p class="item-title">🥟 晚餐：鉄なべ 中洲本店（餃子）</p><p class="item-note">行程表地址：〒810-0801 福岡県福岡市博多区中洲1-4-7</p><span class="links"><a href="https://tetsunabe.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E9%89%84%E3%81%AA%E3%81%B9%20%E4%B8%AD%E6%B4%B2%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 行程表：17:00–23:00（週日休息）。官網中洲本店：月–金 17:00–24:00、土日祝 11:30–24:00、定休なし；地址寫西中洲1-5（公開資料，以行程表為準並出發前再核對）</span><br><span class="phone">📞 行程表 092-262-0489；官網中洲本店 092-725-4688</span></div></div></li>
+        <li><div class="time">20:00<small>香港 19:00</small></div><div><p class="item-title">🌃 逛博多運河城（睇夜晚水舞秀）</p><p class="item-note">水舞秀：B1F 太陽廣場（Sun Plaza）</p><span class="links"><a href="https://canalcity.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 商店 10:00–21:00；餐廳 11:00–23:00。噴水秀 10:00–22:00（公開資料）</span><br><span class="phone">📞 092-282-2525</span></div></div></li>
+        <li><div class="time">21:00<small>香港 20:00</small></div><div><p class="item-title">🏠 回 Airbnb 休息</p></div></li>
+      </ul>
+      <div class="untimed">
+        <h3>🦁 九州自然動物公園（非洲 Safari）</h3>
+        <p class="item-note">行程表有地點同泊車資料，但時間格<strong>沒有排時間</strong>。以下只列地點，不自行補時段。</p>
+        <p class="item-note">〒872-0722 大分県宇佐市安心院町南畑2-1755-1</p>
+        <span class="links"><a href="https://africansafari.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E4%B9%9D%E5%B7%9E%E8%87%AA%E7%84%B6%E5%8B%95%E7%89%A9%E5%85%AC%E5%9C%92%E3%82%A2%E3%83%95%E3%83%AA%E3%82%AB%E3%83%B3%E3%82%B5%E3%83%95%E3%82%A1%E3%83%AA" target="_blank" rel="noopener">地圖</a></span>
+        <div class="contact"><span class="hours">🕒 公開資料：11月–2月 受付 8:50–15:30、開園 9:15、閉園 16:00（Safari 區 15:30 前入園）。12/26 仍屬此時段</span><br><span class="phone">📞 0978-48-2331</span></div>
+      </div>
+      <div class="park">
+        <h3>🅿️ 泊車 · 九州自然動物公園</h3>
+        <p><strong>首選</strong> 園區專用停車場 · 直達園區入口 · 約 1,500 個 · 免費</p>
+        <p><strong>導航電話</strong> 0978-48-2331 · <strong>MapCode</strong> 46 664 168*72</p>
+        <p><strong>建議</strong> 電話直指園區入口；免費直泊，可自駕入園或轉 Jungle Bus</p>
+        <p>運河城當晚若開車：キャナルシティパーキング，MapCode 13 319 347*77（南棟 13 319 288*62），詳見 Day 6。</p>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head"><h2>📅 Day 4 · 福岡</h2><span class="date">27/12（日）</span></div>
+      <ul class="timeline">
+        <li><div class="time">09:00<small>香港 08:00</small></div><div><p class="item-title">🥐 Airbnb 早餐休息</p><p class="item-note">09:00–12:00</p></div></li>
+        <li><div class="time">12:00<small>香港 11:00</small></div><div><p class="item-title">🛍️ LaLaport 福岡（午餐／行街／拎籌）</p><p class="item-note">12:30–15:00 · 第 2 部整理券 09:30–15:00 派發，12:30 到達時順路領取；14:45–15:00 集合按編號入場</p>
+            <p class="item-note">〒812-8627 福岡市博多区那珂6丁目23-1他</p>
+            <span class="links"><a href="https://mitsui-shopping-park.com/lalaport/fukuoka/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E7%A6%8F%E5%B2%A1" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 物販 10:00–21:00；餐廳／美食廣場 11:00–22:00（公開資料）。12/26–1/3 泊車按土日祝服務</span><br><span class="phone">📞 092-707-9820</span></div></div></li>
+        <li><div class="time">15:00<small>香港 14:00</small></div><div><p class="item-title">🧒 KidZania 福岡（第 2 部・2大2小） <span class="badge">已預約</span></p><p class="item-note">15:30–20:00 · 出示預約入場</p>
+            <span class="links"><a href="https://www.kidzania.jp/fukuoka/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=KidZania%20%E7%A6%8F%E5%B2%A1%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E7%A6%8F%E5%B2%A1" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 休日／假期季：第 1 部 9:00–14:30、第 2 部 15:30–20:00（公開資料）。12/26–1/6 為假期季</span><br><span class="phone">📞 050-3188-5352（公開資料；泊車導航請用 LaLaport 電話）</span></div></div></li>
+        <li><div class="time">20:00<small>香港 19:00</small></div><div><p class="item-title">🍜 晚餐：耕作蕎麥麵</p><p class="item-note">20:30–22:00 · 手打ち と 天ぷら そば 耕作 · 〒812-0018 福岡市博多区住吉2-4-3 · 週日開至 23:00，L.O. 22:30</p>
+            <p class="item-note">備選：信州蕎麥麵 Murata</p>
+            <span class="links"><a href="https://akr0252461510.owst.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E6%89%8B%E6%89%93%E3%81%A1%E3%81%A8%E5%A4%A9%E3%81%B7%E3%82%89%E3%81%9D%E3%81%B0%E8%80%95%E4%BD%9C%20%E4%BD%8F%E5%90%892-4-3" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 行程表：週日開至 23:00，L.O. 22:30。官網：月、木–日 11:30–23:00（L.O. 22:30），火・水休（公開資料）</span><br><span class="phone">📞 092-291-9123</span></div>
+            <p class="item-note" style="margin-top:8px"><strong>備選 信州そば むらた</strong> · 福岡市博多区冷泉町2-9-1</p>
+            <span class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E4%BF%A1%E5%B7%9E%E3%81%9D%E3%81%B0%E3%82%80%E3%82%89%E3%81%9F%20%E5%86%B7%E6%B3%89%E7%94%BA2-9-1" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 火–日 11:30–21:00（L.O. 20:30），週一休（Tabelog 公開資料）。當日係週日</span><br><span class="phone">📞 092-291-0894（公開資料）</span></div></div></li>
+      </ul>
+      <div class="park">
+        <h3>🅿️ 泊車 · LaLaport 福岡／KidZania</h3>
+        <p><strong>首選</strong> LaLaport 福岡官方立體停車場 · 直結商場及 KidZania · 約 3,000 個（車牌辨識）</p>
+        <p><strong>收費</strong> 首 2 小時免費；KidZania 連首 2 小時共免 6 小時，全館消費滿 ¥3,000 再加 2 小時</p>
+        <p><strong>導航電話</strong> 092-707-9820（商場現場；勿入 KidZania 0570）· <strong>MapCode</strong> 13 233 333*37</p>
+        <p><strong>建議</strong> 2022 年開幕，若舊車機搵唔到電話即轉用 MapCode</p>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head"><h2>📅 Day 5 · 福岡</h2><span class="date">28/12（一）</span></div>
+      <ul class="timeline">
+        <li><div class="time">10:00<small>香港 09:00</small></div><div><p class="item-title">🎨 teamLab 森林福岡 <span class="badge">已購票</span></p><p class="item-note">10:00–11:45 · 2026年12月28日（一）10:00 入場 · 出示電子憑證或 PDF 掃碼（不可取消／更改）</p>
+            <p class="item-note">BOSS E・ZO FUKUOKA 5F · 福岡市中央区地行浜2-2-6 · MC 13 343 057*44</p>
+            <span class="links"><a href="https://www.teamlab.art/e/forest/" target="_blank" rel="noopener">官網</a> · <a href="https://e-zofukuoka.com/teamlabforest/" target="_blank" rel="noopener">E・ZO</a> · <a href="https://www.google.com/maps/search/?api=1&query=teamLab%20Forest%20Fukuoka%20BOSS%20E%E3%83%BBzo%20FUKUOKA" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 行程表入場 10:00。公開資料：平日一般 11:00–19:00；E・ZO 年末公告 12/28–12/30 為 9:00–19:00</span></div></div></li>
+        <li><div class="time">12:00<small>香港 11:00</small></div><div><p class="item-title">🛍️ MARK IS Momochi（午餐／行街）</p><p class="item-note">12:00–14:30 · MARK IS 福岡百道 · 福岡市中央区地行浜2-2-1</p>
+            <span class="links"><a href="https://www.mec-markis.jp/fukuoka-momochi/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=MARK%20IS%20%E7%A6%8F%E5%B2%A1%E3%82%82%E3%82%82%E3%81%A1" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 商店 10:00–21:00；餐廳 11:00–22:00（公開資料）</span><br><span class="phone">📞 行程表 092-407-1300；官網代表號 092-407-1345（泊車導航用 1345）</span></div></div></li>
+        <li><div class="time">15:00<small>香港 14:00</small></div><div><p class="item-title">🛒 天神商圈行街</p><p class="item-note">15:00–17:00 · 福岡 Parco／Mina 天神／大丸福岡天神等</p>
+            <p class="item-note" style="margin-top:6px"><strong>福岡 PARCO</strong> · 天神2丁目11-1 · <span class="links"><a href="https://fukuoka.parco.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1PARCO" target="_blank" rel="noopener">地圖</a></span></p>
+            <div class="contact"><span class="hours">🕒 物販 10:00–20:30（公開資料）</span><br><span class="phone">📞 092-235-7000</span></div>
+            <p class="item-note" style="margin-top:6px"><strong>mina 天神</strong> · 天神4丁目3番8号 · <span class="links"><a href="https://www.mina-tenjin.com/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=mina%20%E5%A4%A9%E7%A5%9E" target="_blank" rel="noopener">地圖</a></span></p>
+            <div class="contact"><span class="hours">🕒 1–6F 10:00–20:00（公開資料）</span></div>
+            <p class="item-note" style="margin-top:6px"><strong>大丸福岡天神店</strong> · 天神1-4-1 · <span class="links"><a href="https://www.daimaru-fukuoka.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E4%B8%B8%E7%A6%8F%E5%B2%A1%E5%A4%A9%E7%A5%9E%E5%BA%97" target="_blank" rel="noopener">地圖</a></span></p>
+            <div class="contact"><span class="hours">🕒 本館 2–8F 10:00–19:00；B2–1F 10:00–20:00（公開資料）</span><br><span class="phone">📞 092-712-8181</span></div></div></li>
+        <li><div class="time">17:00<small>香港 16:00</small></div><div><p class="item-title">🍣 晚餐：葫蘆壽司 本店</p><p class="item-note">17:00–19:00 · ひょうたん寿司 · 16:40 排隊 · 天神，有牛肉壽司；週一 L.O. 21:30，建議 16:40 排第一輪</p>
+            <p class="item-note">福岡市中央区天神2-10-20 新天閣ビル2F</p>
+            <span class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%B2%E3%82%87%E3%81%86%E3%81%9F%E3%82%93%E5%AF%BF%E5%8F%B8%20%E5%A4%A9%E7%A5%9E2-10-20" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 行程表：週一 L.O. 21:30。Tabelog：17:00–21:30（L.O. 21:00）（公開資料，電話亦與行程表不同）</span><br><span class="phone">📞 行程表 092-721-0627；Tabelog 092-722-0010</span></div></div></li>
+      </ul>
+      <div class="park">
+        <h3>🅿️ 泊車 · teamLab／MARK IS</h3>
+        <p><strong>首選</strong> MARK IS 福岡ももち 停車場 · 直結 MARK IS，天橋行 3 分鐘到 E・ZO · 約 1,300 個（限高 2.1m）</p>
+        <p><strong>收費</strong> 平日首 3 小時免費（其後 30分 ¥150），消費滿 ¥1,500 共免 4 小時（留意巨蛋活動特別日）</p>
+        <p><strong>導航電話</strong> 092-407-1345（勿入 050/0570）· <strong>MapCode</strong> 13 313 713*77</p>
+        <p><strong>備選</strong> PayPay Dome／E・ZO 停車場（約 1,700 位，MapCode 13 343 057*44），雖更近 E・ZO 但泊 MARK IS 消費折抵更抵</p>
+        <p><strong>建議</strong> 入商場現場電話直達；泊 MARK IS 一次過玩 teamLab＋午飯最慳錢</p>
+        <h3 style="margin-top:12px">🅿️ 泊車 · 天神／葫蘆壽司</h3>
+        <p><strong>首選</strong> 天神地下街（南）駐車場 · 直結地下街，行 3–5 分鐘到 Parco／葫蘆壽司 · 391 個（南 272＋北 119）</p>
+        <p><strong>收費</strong> 30分 ¥270；16:00–09:00 夜間最大 ¥1,000</p>
+        <p><strong>導航電話</strong> 092-751-7406（南北共用，建議改用 MapCode）· <strong>MapCode</strong> 13 318 190*44（北：13 318 636*53）</p>
+        <p><strong>備選</strong> ソラリアターミナル駐車場（460 位、30分 ¥300、MapCode 13 318 247*28）；Mina 天神（消費免 2h 但 20分 ¥300 無封頂）</p>
+        <p><strong>建議</strong> 南北場共用電話易混亂，強烈建議入 MapCode 直去南入口；滿位即轉泊 Solaria</p>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head"><h2>📅 Day 6 · 福岡</h2><span class="date">29/12（二）</span></div>
+      <ul class="timeline">
+        <li><div class="time">10:00<small>香港 09:00</small></div><div><p class="item-title">🚉 博多站（Yodobashi／AMU）</p><p class="item-note">10:30–14:30 · 博多駅中央街 · AMU PLAZA（買鞋及服飾）</p>
+            <p class="item-note" style="margin-top:6px"><strong>Yodobashi</strong> · 行程表 9:30–22:00；Pokémon → GiGO 4/F 21:00 Close</p>
+            <span class="links"><a href="https://www.yodobashi-hakata.com/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 ヨドバシカメラ 9:30–22:00（行程表與官網相同）。GiGO ヨドバシ博多 10:00–21:00（公開資料，與行程表 21:00 Close 相符）</span><br><span class="phone">📞 092-471-1010</span></div>
+            <p class="item-note" style="margin-top:6px"><strong>AMU PLAZA 博多</strong></p>
+            <span class="links"><a href="https://www.jrhakatacity.com/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 商店 10:00–20:00（公開資料）</span></div></div></li>
+        <li><div class="time">15:00<small>香港 14:00</small></div><div><p class="item-title">🛍️ 博多運河城（Alpen／JUMP SHOP）</p><p class="item-note">15:00–18:00 · 福岡市博多区住吉1丁目2 · MapCode 13 318 438*14 · JUMP SHOP B1F</p>
+            <span class="links"><a href="https://canalcity.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 商店 10:00–21:00（公開資料）</span><br><span class="phone">📞 092-282-2525</span></div>
+            <p class="item-note" style="margin-top:6px"><strong>Alpen FUKUOKA</strong> · 南棟 1F–3F · 買鞋（On／HOKA／ASICS／Nike／Salomon 等），支援免稅（記得帶護照）</p>
+            <span class="links"><a href="https://canalcity.co.jp/shop/detail/12210110?tenant_cd=12210110" target="_blank" rel="noopener">店舖頁</a> · <a href="https://www.google.com/maps/search/?api=1&query=Alpen%20FUKUOKA%20%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 10:00–21:00（行程表與官網相同）</span><br><span class="phone">📞 092-283-3400</span></div>
+            <p class="item-note" style="margin-top:6px"><strong>JUMP SHOP</strong> · B1F</p>
+            <span class="links"><a href="https://canalcity.co.jp/shop/detail/opa-0027" target="_blank" rel="noopener">店舖頁</a></span>
+            <div class="contact"><span class="hours">🕒 10:00–21:00（公開資料）</span><br><span class="phone">📞 092-263-2675（公開資料）</span></div></div></li>
+        <li><div class="time">19:00<small>香港 18:00</small></div><div><p class="item-title">🥩 晚餐：叙々苑 KITTE博多店 <span class="badge">已預約</span></p><p class="item-note">18:30–20:30 · 2026年12月29日（火）18:30～ · 4名（うちお子様1名）</p>
+            <p class="item-note">〒812-0012 福岡県福岡市博多区博多駅中央街9-1 KITTE博多 10F</p>
+            <span class="links"><a href="https://www.jojoen.co.jp/shop/jojoen/hakata/" target="_blank" rel="noopener">官網</a> · <a href="https://tabelog.com/fukuoka/A4001/A400101/40042763/" target="_blank" rel="noopener">Tabelog</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%99%E3%80%85%E8%8B%91%20KITTE%E5%8D%9A%E5%A4%9A%E5%BA%97" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 11:00–23:00（L.O. 22:00）（公開資料）</span><br><span class="phone">📞 092-441-8588</span></div></div></li>
+        <li><div class="time">21:00<small>香港 20:00</small></div><div><p class="item-title">🧳 返 Airbnb 執喼休息</p><p class="item-note">20:30 返 Airbnb 執喼休息</p></div></li>
+      </ul>
+      <div class="park">
+        <h3>🅿️ 泊車 · 博多站</h3>
+        <p><strong>首選</strong> NPC24H ヨドバシ博多パーキング · 直結 Yodobashi，行 3–5 分鐘到博多站／KITTE · 約 1,150 個</p>
+        <p><strong>收費</strong> 30分 ¥300；平日 24h 最大 ¥1,300（週末 ¥2,000；消費 ¥1,000 免 1h、¥5,000 免 2h，留意年末特別日）</p>
+        <p><strong>導航電話</strong> 092-471-1010（Yodobashi 門市；勿入 NPC 0120）· <strong>MapCode</strong> 13 320 146*67</p>
+        <p><strong>備選</strong> KITTE博多・JR博多シティ駐車場（235 位、60分 ¥400、KITTE 消費滿 ¥6,000 免 2h，MapCode 13 320 258*63，但車位少易排隊）</p>
+        <p><strong>建議</strong> NPC 係 0120 熱線搵唔到，入 Yodobashi 門市電話即可直達同棟停車場</p>
+        <h3 style="margin-top:12px">🅿️ 泊車 · 博多運河城</h3>
+        <p><strong>首選</strong> キャナルシティパーキング（官方停車場）· 直結商場 · 約 1,300 個（地下限高 2.0–2.1m）</p>
+        <p><strong>收費</strong> 30分 ¥200（無最大料金，館內消費滿額有折抵）</p>
+        <p><strong>導航電話</strong> 092-282-2525（管理室 092-282-2528）· <strong>MapCode</strong> 13 319 347*77（南棟 13 319 288*62）</p>
+        <p><strong>備選</strong> 若 Airbnb 住吉區步行可達，行過去或搭的士更省時</p>
+        <p><strong>建議</strong> 電話直指商場本體，但入口多，配合 MapCode 更準確</p>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head"><h2>📅 Day 7 · 福岡／香港</h2><span class="date">30/12（三）</span></div>
+      <ul class="timeline">
+        <li><div class="time">09:00<small>香港 08:00</small></div><div><p class="item-title">⛽ 出發還車</p><p class="item-note">10:00 前出發 → 入油還車 → 福岡機場</p>
+            <p class="item-note note-warn">年末還車提醒：12/30 為日本年末高峰期，建議最遲 10:00 離開 Airbnb，預留充裕時間入滿油、還車及前往國際線客運大樓辦理 13:00 起飛（HB2387）登機手續。</p>
+            <span class="links"><a href="https://www.budgetrentacar.co.jp/shop/fukuoka/0139/" target="_blank" rel="noopener">Budget 官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%90%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E5%BA%97" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="phone">📞 092-710-5922</span></div></div></li>
+        <li><div class="time">14:00<small>香港 13:00</small></div><div><p class="item-title">✈️ HB2387</p></div></li>
+        <li><div class="time">15:00<small>香港 14:00</small></div><div><p class="item-title">🛫 日本時間 13:00 起飛</p><p class="item-note">福岡機場國際線</p><span class="links"><a href="https://www.fukuoka-airport.jp/" target="_blank" rel="noopener">官網</a></span></div></li>
+        <li><div class="time">18:00<small>香港 17:00</small></div><div><p class="item-title">🛬 香港時間 16:10 到達</p></div></li>
+      </ul>
+    </article>
+
+    <section class="card">
+      <h2>🅿️ 泊車速查</h2>
+      <div class="places">
+        <div class="place"><h3>Day 1 · 九重悠々亭</h3><p>旅館專用 · 免費約 80 位 · MapCode 440 697 314*44 · 📞 0973-79-2231</p></div>
+        <div class="place"><h3>Day 2 · 滑雪場</h3><p>官方大型場 · 免費約 1,500 位 · MapCode 440 636 706*61 · 📞 0973-79-2200</p></div>
+        <div class="place"><h3>Day 2 · 山水館</h3><p>旅館專用 · 免費約 60 位 · MapCode 269 328 663*75 · 📞 0977-84-2101</p></div>
+        <div class="place"><h3>Day 3 · 非洲 Safari</h3><p>園區專用 · 免費約 1,500 位 · MapCode 46 664 168*72 · 📞 0978-48-2331</p></div>
+        <div class="place"><h3>Day 4 · LaLaport</h3><p>官方立體場 · MapCode 13 233 333*37 · 📞 092-707-9820</p></div>
+        <div class="place"><h3>Day 5 · MARK IS</h3><p>MapCode 13 313 713*77 · 📞 092-407-1345 · 限高 2.1m</p></div>
+        <div class="place"><h3>Day 5 · 天神南</h3><p>MapCode 13 318 190*44 · 建議用 MapCode，勿只靠共用電話</p></div>
+        <div class="place"><h3>Day 6 · ヨドバシ</h3><p>MapCode 13 320 146*67 · 📞 092-471-1010</p></div>
+        <div class="place"><h3>Day 6 · 運河城</h3><p>MapCode 13 319 347*77 · 📞 092-282-2525</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📍 地點速查</h2>
+      <div class="places">
+        <div class="place"><h3>♨️ 九重悠々亭</h3><p>玖珠郡九重町湯坪662 · Day 1</p><span class="links"><a href="https://sujiyu.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%A8%E3%83%B3%E3%82%B8%E3%82%A7%E3%83%AB%E5%90%9B%E3%81%AE%E4%B9%9D%E9%87%8D%E6%82%A0%E3%80%85%E4%BA%AD" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 行程表 Check-in 18:00</span><br><span class="phone">📞 0973-79-2231</span></div></div>
+        <div class="place"><h3>⛷️ 九重森林公園滑雪場</h3><p>九重町湯坪612-1 · Day 2</p><span class="links"><a href="https://www.kujyuski.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E4%B9%9D%E9%87%8D%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9C%92%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 平日 09:00–17:00</span><br><span class="phone">📞 0973-79-2200</span></div></div>
+        <div class="place"><h3>🏨 ゆふいん山水館</h3><p>湯布院町川南108-1 · Day 2</p><span class="links"><a href="https://www.sansuikan.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%86%E3%81%B5%E3%81%84%E3%82%93%E5%B1%B1%E6%B0%B4%E9%A4%A8" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 Check-in 15:00</span><br><span class="phone">📞 0977-84-2101</span></div></div>
+        <div class="place"><h3>🌊 海地獄</h3><p>別府市鐵輪559-1 · Day 2 可選</p><span class="links"><a href="https://www.umijigoku.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E5%9C%B0%E7%8D%84" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 8:00–17:00（公開資料）</span><br><span class="phone">📞 0977-66-0121</span></div></div>
+        <div class="place"><h3>🛒 マルミヤストア湯布院店</h3><p>湯布院町川上3090-8 · Day 2 可選</p><span class="links"><a href="https://marumiya.marumiya-store.co.jp/shops/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%AB%E3%83%9F%E3%83%A4%E3%82%B9%E3%83%88%E3%82%A2%E6%B9%AF%E5%B8%83%E9%99%A2%E5%BA%97" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 10:00–20:00</span><br><span class="phone">📞 0977-85-8182</span></div></div>
+        <div class="place"><h3>🍜 田舎庵</h3><p>湯布院町川上1071-3 · Day 2 可選</p><span class="links"><a href="https://inakaan-yufuin.com/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E7%94%B0%E8%88%8D%E5%BA%B5%20%E6%B9%AF%E5%B8%83%E9%99%A2" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 11:00–16:00（公開資料）</span><br><span class="phone">📞 0977-84-3266</span></div></div>
+        <div class="place"><h3>🍲 元祖豊後肉汁うどん</h3><p>湯布院町川上1098-1 · Day 2 可選</p><span class="links"><a href="https://www.lohast.jp/nikujiru/index.html" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E5%85%83%E7%A5%96%E8%B1%8A%E5%BE%8C%E8%82%89%E6%B1%81%E3%81%86%E3%81%A9%E3%82%93" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 10:00–18:00（公開資料）</span><br><span class="phone">📞 0977-85-7248</span></div></div>
+        <div class="place"><h3>🦁 九州自然動物公園</h3><p>宇佐市安心院町南畑2-1755-1 · Day 3（未排時間）</p><span class="links"><a href="https://africansafari.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%95%E3%83%AA%E3%82%AB%E3%83%B3%E3%82%B5%E3%83%95%E3%82%A1%E3%83%AA" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 冬季閉園 16:00（公開資料）</span><br><span class="phone">📞 0978-48-2331</span></div></div>
+        <div class="place"><h3>🥟 鉄なべ 中洲本店</h3><p>行程表：中洲1-4-7 · Day 3</p><span class="links"><a href="https://tetsunabe.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E9%89%84%E3%81%AA%E3%81%B9%20%E4%B8%AD%E6%B4%B2%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 行程表 17:00–23:00（週日休息）</span><br><span class="phone">📞 092-262-0489</span></div></div>
+        <div class="place"><h3>🌃 博多運河城</h3><p>住吉1丁目2 · Day 3／6</p><span class="links"><a href="https://canalcity.co.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 商店 10:00–21:00</span><br><span class="phone">📞 092-282-2525</span></div></div>
+        <div class="place"><h3>🛍️ LaLaport 福岡</h3><p>博多区那珂6丁目23-1 · Day 4</p><span class="links"><a href="https://mitsui-shopping-park.com/lalaport/fukuoka/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E7%A6%8F%E5%B2%A1" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 物販 10:00–21:00</span><br><span class="phone">📞 092-707-9820</span></div></div>
+        <div class="place"><h3>🧒 KidZania 福岡</h3><p>LaLaport 內 · Day 4 第 2 部</p><span class="links"><a href="https://www.kidzania.jp/fukuoka/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=KidZania%20%E7%A6%8F%E5%B2%A1" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 第 2 部 15:30–20:00</span><br><span class="phone">📞 050-3188-5352</span></div></div>
+        <div class="place"><h3>🍜 耕作蕎麥麵</h3><p>住吉2-4-3 · Day 4</p><span class="links"><a href="https://akr0252461510.owst.jp/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%81%9D%E3%81%B0%E8%80%95%E4%BD%9C%20%E4%BD%8F%E5%90%89" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 週日開至 23:00，L.O. 22:30</span><br><span class="phone">📞 092-291-9123</span></div></div>
+        <div class="place"><h3>🎨 teamLab 森林福岡</h3><p>E・ZO 5F · Day 5 · 10:00 入場</p><span class="links"><a href="https://www.teamlab.art/e/forest/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=teamLab%20Forest%20Fukuoka" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 12/28 公開資料 9:00–19:00</span></div></div>
+        <div class="place"><h3>🛍️ MARK IS 福岡ももち</h3><p>地行浜2-2-1 · Day 5</p><span class="links"><a href="https://www.mec-markis.jp/fukuoka-momochi/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=MARK%20IS%20%E7%A6%8F%E5%B2%A1%E3%82%82%E3%82%82%E3%81%A1" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 商店 10:00–21:00</span><br><span class="phone">📞 092-407-1300</span></div></div>
+        <div class="place"><h3>🍣 葫蘆壽司 本店</h3><p>天神2-10-20 新天閣ビル2F · Day 5</p><span class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E3%81%B2%E3%82%87%E3%81%86%E3%81%9F%E3%82%93%E5%AF%BF%E5%8F%B8%20%E5%A4%A9%E7%A5%9E" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 週一 L.O. 21:30（行程表）</span><br><span class="phone">📞 092-721-0627</span></div></div>
+        <div class="place"><h3>🛒 天神商圈</h3><p>PARCO／Mina／大丸 · Day 5</p><span class="links"><a href="https://fukuoka.parco.jp/" target="_blank" rel="noopener">PARCO</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E7%A5%9E%E3%83%91%E3%83%AB%E3%82%B3" target="_blank" rel="noopener">地圖</a></span></div>
+        <div class="place"><h3>📷 博多 Yodobashi</h3><p>博多駅中央街6-12 · Day 6</p><span class="links"><a href="https://www.yodobashi-hakata.com/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 9:30–22:00</span><br><span class="phone">📞 092-471-1010</span></div></div>
+        <div class="place"><h3>👟 Alpen FUKUOKA</h3><p>運河城南棟 1F–3F · Day 6</p><span class="links"><a href="https://canalcity.co.jp/shop/detail/12210110?tenant_cd=12210110" target="_blank" rel="noopener">店舖頁</a> · <a href="https://www.google.com/maps/search/?api=1&query=Alpen%20FUKUOKA" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 10:00–21:00</span><br><span class="phone">📞 092-283-3400</span></div></div>
+        <div class="place"><h3>🥩 叙々苑 KITTE博多店</h3><p>KITTE博多 10F · Day 6 已預約</p><span class="links"><a href="https://www.jojoen.co.jp/shop/jojoen/hakata/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%99%E3%80%85%E8%8B%91%20KITTE%E5%8D%9A%E5%A4%9A%E5%BA%97" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 11:00–23:00（L.O. 22:00）</span><br><span class="phone">📞 092-441-8588</span></div></div>
+        <div class="place"><h3>🏠 博多 Airbnb</h3><p>金泰商事 ファミリーアパートメント 1 · Day 3–6</p><span class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E9%87%91%E6%B3%B0%E5%95%86%E4%BA%8B%20%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%82%A2%E3%83%91%E3%83%BC%E3%83%88%E3%83%A1%E3%83%B3%E3%83%88%201%20%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">地圖</a></span></div>
+        <div class="place"><h3>🚗 Budget 國際線店</h3><p>福岡空港国際線ターミナル店 · Day 1／7</p><span class="links"><a href="https://www.budgetrentacar.co.jp/shop/fukuoka/0139/" target="_blank" rel="noopener">官網</a> · <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%90%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF%E5%9B%BD%E9%9A%9B%E7%B7%9A" target="_blank" rel="noopener">地圖</a></span>
+            <div class="contact"><span class="hours">🕒 08:00–20:00（公開資料）</span><br><span class="phone">📞 092-710-5922</span></div></div>
+      </div>
+    </section>
+
+    <p class="foot">來源：Google Sheet「2026 December - Kyushu」· Plan only · 營業時間／電話以行程表為準，並附公開資料；出發前請再核對</p>
+  </div>
+
+  <script>
+    (function () {
+      var PASS = "kyushu";
+      var gate = document.getElementById("gate");
+      var app = document.getElementById("app");
+      var form = document.getElementById("gate-form");
+      var input = document.getElementById("pw");
+      var err = document.getElementById("gate-error");
+      function unlock() {
+        gate.style.display = "none";
+        app.classList.add("unlocked");
+        try { sessionStorage.setItem("kyushu_plan_ok", "1"); } catch (e) {}
+      }
+      try { if (sessionStorage.getItem("kyushu_plan_ok") === "1") unlock(); } catch (e) {}
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = (input.value || "").trim().normalize("NFC");
+        if (v === PASS.normalize("NFC")) { err.classList.remove("show"); unlock(); }
+        else { err.classList.add("show"); input.focus(); input.select(); }
+      });
+    })();
+  </script>
+</body>
+</html>
